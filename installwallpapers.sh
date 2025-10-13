@@ -12,7 +12,7 @@ echo -e "${RESET}"
 
 
 if [ "$EUID" -ne 0 ];then
-        echo "${ROJO}Debes ejecutar el código con permisos root"
+        echo -e "${ROJO} Debes ejecutar el código con permisos root"
         exit
 fi
 
@@ -23,6 +23,7 @@ echo "3) 2022"
 echo "4) 2023"
 echo "5) 2024"
 echo "6) 2025"
+echo "7) Todos"
 read -p "Opción: " eleccion
 
 
@@ -38,6 +39,13 @@ function installWallpapers() {
     elif [ "$eleccion" -eq 5 ];then
             apt install -y kali-wallpapers-2024
     elif [ "$eleccion" -eq 6 ];then
+            apt install -y kali-wallpapers-2025
+    elif [ "$eleccion" -eq 7 ];then
+            apt install -y kali-wallpapers-2019.4
+            apt install -y kali-wallpapers-2020.4
+            apt install -y kali-wallpapers-2022
+            apt install -y kali-wallpapers-2023
+            apt install -y kali-wallpapers-2024
             apt install -y kali-wallpapers-2025
     else
         echo "Opción inválida"
